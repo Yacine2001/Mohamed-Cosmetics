@@ -429,7 +429,7 @@ export const dict = {
   // ---- Redesign: reviews ----
   "reviews.eyebrow": { fr: "Avis clients", ar: "آراء العميلات" },
   "reviews.title": { fr: "Avis de nos clients", ar: "آراء عميلاتنا" },
-  "reviews.sub": { fr: "avis vérifiés", ar: "تقييم موثّق" },
+  "reviews.sub": { fr: "128 avis vérifiés", ar: "128 تقييم موثّق" },
   "reviews.prev": { fr: "Avis précédent", ar: "الرأي السابق" },
   "reviews.next": { fr: "Avis suivant", ar: "الرأي التالي" },
   "reviews.verified": { fr: "Vérifié", ar: "موثّق" },

@@ -1,47 +1,24 @@
-type Props = { size?: number; className?: string };
+type Props = {
+  /** Height/size utilities, e.g. `h-12 lg:h-14` (width follows the logo ratio). */
+  className?: string;
+  /** `multiply` blends the logo's white background into light surfaces. */
+  blend?: boolean;
+};
 
-/** Vector brand mark — an original monogram built from the brand palette. */
-export const BrandMark = ({ size = 44, className }: Props) => (
-  <svg
-    viewBox="0 0 64 64"
-    width={size}
-    height={size}
-    className={className}
-    role="img"
-    aria-label="Mohamed Cosmétique"
-  >
-    <defs>
-      <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#7E1F86" />
-        <stop offset="52%" stopColor="#A12A7D" />
-        <stop offset="100%" stopColor="#D95FA2" />
-      </linearGradient>
-      <linearGradient id="bm-sheen" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.5" />
-        <stop offset="60%" stopColor="#FFFFFF" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="31" fill="url(#bm-grad)" />
-    <circle cx="32" cy="32" r="27.5" fill="none" stroke="#FFFFFF" strokeOpacity="0.42" strokeWidth="1" />
-    <path
-      d="M18.5 43V22.5l6.9 12.3 6.6-12.3V43"
-      fill="none"
-      stroke="#FFFFFF"
-      strokeWidth="3.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M37.5 43V22.5m0 0h9.2M37.5 32.6h7.4"
-      fill="none"
-      stroke="#FFFFFF"
-      strokeOpacity="0.85"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-    />
-    <path d="M46 20.4c1.9-2.4 4.4-2.9 6.2-2.4-.4 2-2 4.2-4.4 4.7" fill="#FFFFFF" fillOpacity="0.9" />
-    <circle cx="32" cy="32" r="31" fill="url(#bm-sheen)" />
-  </svg>
+/**
+ * Official brand logo — the supplied `Brand Logo_2.png` asset, used as-is
+ * (never redrawn, recoloured or substituted). Rendered with `object-contain`
+ * so its proportions are always preserved.
+ */
+export const BrandMark = ({ className = "h-11", blend = true }: Props) => (
+  <img
+    src="/brand-logo.png"
+    alt="Mohamed Cosmétique"
+    draggable={false}
+    className={`w-auto max-w-none shrink-0 object-contain select-none ${
+      blend ? "mix-blend-multiply" : ""
+    } ${className}`}
+  />
 );
 
 export const WordMark = ({ brand, tagline }: { brand: string; tagline?: string }) => (

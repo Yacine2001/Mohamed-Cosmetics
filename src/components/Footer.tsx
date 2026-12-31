@@ -58,8 +58,10 @@ export const Footer = () => {
       <div className="container-mc relative grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.85fr_0.9fr_1.35fr] lg:gap-8">
         {/* Brand */}
         <div>
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={44} />
+          <div className="flex items-center gap-3">
+            <span className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-[0_10px_24px_-16px_rgba(0,0,0,0.8)] ring-1 ring-white/25">
+              <BrandMark className="h-11 w-auto sm:h-12" blend={false} />
+            </span>
             <div>
               <p className="heading text-[1.05rem] leading-none font-semibold text-white">
                 {pick(settings.brandName, lang)}

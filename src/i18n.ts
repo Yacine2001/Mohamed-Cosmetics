@@ -68,6 +68,7 @@ export const dict = {
   },
   "section.visit": { fr: "Voir sur Google Maps", ar: "عرض على خرائط جوجل" },
   "section.products_count": { fr: "produits", ar: "منتج" },
+  "section.products_one": { fr: "produit", ar: "منتج" },
 
   // Filters / catalog
   "filter.shades": { fr: "Filtrer par teinte", ar: "تصفية حسب الدرجة" },
@@ -362,6 +363,95 @@ export const dict = {
   },
   "admin.content.saved": { fr: "Modifications enregistrées", ar: "تم حفظ التعديلات" },
   "admin.content.preview": { fr: "Aperçu boutique", ar: "معاينة المتجر" },
+
+  // ---- Redesign: announcement ticker / nav / header ----
+  "top.delivery": { fr: "Livraison 58 wilayas · Paiement à la livraison", ar: "توصيل إلى 58 ولاية · الدفع عند الاستلام" },
+  "top.authentic": { fr: "Produits 100% originaux", ar: "منتجات أصلية 100%" },
+  "top.help": { fr: "Conseil & commande", ar: "استشارة وطلب" },
+  "nav.home": { fr: "Accueil", ar: "الرئيسية" },
+  "nav.categories": { fr: "Nos Catégories", ar: "أقسامنا" },
+  "nav.promotions": { fr: "Nos Promotions", ar: "عروضنا" },
+  "nav.new": { fr: "Nouveautés", ar: "وصل حديثاً" },
+  "nav.about": { fr: "À Propos", ar: "من نحن" },
+  "nav.contactCta": { fr: "Contactez-nous", ar: "اتصلي بنا" },
+  "header.search": { fr: "Rechercher un produit, une teinte, une marque…", ar: "ابحثي عن منتج أو لون أو ماركة…" },
+  "header.searchBtn": { fr: "Rechercher", ar: "بحث" },
+  "header.account": { fr: "Mon compte", ar: "حسابي" },
+  "header.accountNote": { fr: "Espace clientes & gérante", ar: "مساحة العميلات والمسيّرة" },
+  "header.accountAdmin": { fr: "Espace gérant", ar: "لوحة التحكم" },
+  "header.accountHelp": { fr: "Appeler la boutique", ar: "اتصلي بالمتجر" },
+  "header.favorites": { fr: "Mes favoris", ar: "مفضلاتي" },
+  "header.cart": { fr: "Mon panier", ar: "سلتي" },
+
+  // ---- Redesign: hero ----
+  "hero.badge": { fr: "Nouveautés beauté · Oued Djer", ar: "جديد الجمال · وادي جر" },
+  "hero.tagline": { fr: "Votre beauté, notre passion.", ar: "جمالك، شغفنا." },
+  "hero.desc": {
+    fr: "Une sélection de maquillage et de soins testés par nos conseillères. Livraison dans les 58 wilayas et paiement à la livraison.",
+    ar: "تشكيلة من المكياج والعناية اختارتها مستشاراتنا. توصيل إلى 58 ولاية والدفع عند الاستلام.",
+  },
+
+  // ---- Redesign: trust strip ----
+  "trust.original": { fr: "Produits originaux", ar: "منتجات أصلية" },
+  "trust.original_sub": { fr: "100% authentiques, scellés", ar: "أصلية 100% ومختومة" },
+  "trust.fast": { fr: "Livraison rapide", ar: "توصيل سريع" },
+  "trust.fast_sub": { fr: "48h – 72h partout en Algérie", ar: "48 – 72 ساعة في كل الجزائر" },
+  "trust.service": { fr: "Service client", ar: "خدمة العملاء" },
+  "trust.service_sub": { fr: "Conseil en FR & AR", ar: "استشارة بالعربية والفرنسية" },
+  "trust.secure": { fr: "Paiement sécurisé", ar: "دفع آمن" },
+  "trust.secure_sub": { fr: "Vous payez à la réception", ar: "تدفعين عند الاستلام" },
+
+  // ---- Redesign: home sections ----
+  "section.viewAll": { fr: "Tout voir", ar: "عرض الكل" },
+  "section.categories_title": { fr: "Nos catégories", ar: "أقسامنا" },
+  "section.categories_desc": { fr: "Choisissez votre univers beauté", ar: "اختاري عالمك الجمالي" },
+  "section.promotions_title": { fr: "Nos promotions", ar: "عروضنا" },
+  "section.promotions_desc": { fr: "Prix réduits, quantités limitées", ar: "أسعار مخفضة وكميات محدودة" },
+  "section.new_title": { fr: "Nouveautés", ar: "وصل حديثاً" },
+  "section.new_desc": { fr: "Les dernières arrivées en boutique", ar: "أحدث ما وصل إلى المتجر" },
+
+  // ---- Redesign: why choose us ----
+  "why.eyebrow": { fr: "À propos", ar: "من نحن" },
+  "why.title": { fr: "Pourquoi choisir Mohamed Cosmétique ?", ar: "لماذا تختارين محمد كوزمتيك؟" },
+  "why.text": {
+    fr: "Depuis Oued Djer, nous sélectionnons chaque produit à la main : teintes qui fonctionnent sur les carnations algériennes, textures agréables et prix honnêtes. Une équipe joignable sur WhatsApp avant et après votre commande.",
+    ar: "من وادي جر، نختار كل منتج بأنفسنا: ألوان تناسب البشرة الجزائرية، ملمس مريح وأسعار صادقة. فريق متاح على واتساب قبل وبعد طلبك.",
+  },
+  "why.b1": { fr: "Sélection authentique", ar: "تشكيلة أصلية" },
+  "why.b1_sub": { fr: "Marques vérifiées, stock frais, zéro contrefaçon.", ar: "ماركات موثوقة، مخزون حديث، بدون تقليد." },
+  "why.b2": { fr: "Conseil personnalisé", ar: "استشارة مخصصة" },
+  "why.b2_sub": { fr: "On vous aide à choisir la teinte idéale avant d’acheter.", ar: "نساعدك في اختيار اللون المناسب قبل الشراء." },
+  "why.b3": { fr: "Livraison 58 wilayas", ar: "توصيل إلى 58 ولاية" },
+  "why.b3_sub": { fr: "Paiement à la livraison, à domicile ou en bureau.", ar: "الدفع عند الاستلام، للمنزل أو المكتب." },
+  "why.badge": { fr: "Boutique à Oued Djer", ar: "متجر في وادي جر" },
+  "why.visit": { fr: "Nous trouver", ar: "موقعنا" },
+
+  // ---- Redesign: reviews ----
+  "reviews.eyebrow": { fr: "Avis clients", ar: "آراء العميلات" },
+  "reviews.title": { fr: "Avis de nos clients", ar: "آراء عميلاتنا" },
+  "reviews.sub": { fr: "128 avis vérifiés", ar: "128 تقييم موثّق" },
+  "reviews.prev": { fr: "Avis précédent", ar: "الرأي السابق" },
+  "reviews.next": { fr: "Avis suivant", ar: "الرأي التالي" },
+  "reviews.verified": { fr: "Vérifié", ar: "موثّق" },
+
+  // ---- Redesign: newsletter ----
+  "newsletter.title": { fr: "Restez dans le beauty loop", ar: "ابقي على اطلاع دائم" },
+  "newsletter.text": {
+    fr: "Nouveautés, promotions et astuces beauté — une fois par semaine, sans spam.",
+    ar: "جديد المنتجات والعروض ونصائح الجمال — مرة في الأسبوع بدون إزعاج.",
+  },
+  "newsletter.placeholder": { fr: "Votre adresse e-mail", ar: "بريدك الإلكتروني" },
+  "newsletter.cta": { fr: "Je m’inscris", ar: "اشتركي" },
+  "newsletter.success": { fr: "Merci ! Votre inscription est bien enregistrée.", ar: "شكراً! تم تسجيل اشتراكك." },
+  "newsletter.invalid": { fr: "Adresse e-mail invalide", ar: "بريد إلكتروني غير صالح" },
+  "newsletter.note": { fr: "Pas de spam, désinscription en un clic.", ar: "بدون رسائل مزعجة، إلغاء الاشتراك بنقرة." },
+
+  // ---- Redesign: footer ----
+  "footer.useful": { fr: "Liens utiles", ar: "روابط مفيدة" },
+  "footer.info": { fr: "Informations", ar: "معلومات" },
+  "footer.categories_col": { fr: "Catégories", ar: "الأقسام" },
+  "footer.made": { fr: "Conçu avec soin à Oued Djer, Algérie", ar: "صُنع بعناية في وادي جر، الجزائر" },
+  "footer.local": { fr: "Boutique locale", ar: "متجر محلي" },
 } satisfies Record<string, Localized>;
 
 export type DictKey = keyof typeof dict;

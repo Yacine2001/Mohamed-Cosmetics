@@ -104,6 +104,8 @@ type StoreValue = {
   resetDemo: () => void;
   toast: Toast | null;
   notify: (text: string, tone?: "success" | "error") => void;
+  search: string;
+  setSearch: (value: string) => void;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
   checkoutOpen: boolean;
@@ -116,6 +118,7 @@ const StoreContext = createContext<StoreValue | null>(null);
 export const StoreProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<Persisted>(() => loadPersisted());
   const [toast, setToast] = useState<Toast | null>(null);
+  const [search, setSearch] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [lastOrderCode, setLastOrderCode] = useState<string | null>(null);
@@ -158,6 +161,8 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
       favorites: state.favorites,
       toast,
       notify,
+      search,
+      setSearch,
       cartOpen,
       setCartOpen,
       checkoutOpen,
@@ -339,7 +344,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
         setLastOrderCode(null);
       },
     };
-  }, [state, toast, notify, cartOpen, checkoutOpen, lastOrderCode, patch]);
+  }, [state, toast, notify, cartOpen, checkoutOpen, lastOrderCode, patch, search]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 };

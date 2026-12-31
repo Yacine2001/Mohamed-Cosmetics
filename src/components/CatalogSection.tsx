@@ -17,8 +17,7 @@ type Props = {
 type SortKey = "featured" | "priceAsc" | "priceDesc" | "discount";
 
 export const CatalogSection = ({ categoryId, shadeHex, onShadeChange }: Props) => {
-  const { products, categories, lang } = useStore();
-  const [query, setQuery] = useState("");
+  const { products, categories, lang, search, setSearch } = useStore();
   const [sort, setSort] = useState<SortKey>("featured");
 
   const byCategory = useMemo(
@@ -31,8 +30,8 @@ export const CatalogSection = ({ categoryId, shadeHex, onShadeChange }: Props) =
     if (shadeHex) {
       list = list.filter((product) => closestShade(product, shadeHex) !== null);
     }
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
       list = list.filter((product) => {
         const category = categories.find((c) => c.id === product.categoryId);
         return (
@@ -63,33 +62,18 @@ export const CatalogSection = ({ categoryId, shadeHex, onShadeChange }: Props) =
         });
     }
     return sorted;
-  }, [byCategory, shadeHex, query, sort, categories]);
+  }, [byCategory, shadeHex, search, sort, categories]);
 
   const activeCategory = categories.find((c) => c.id === categoryId);
 
   return (
-    <section id="catalogue" className="container-mc scroll-mt-24 py-9 sm:py-12">
+    <section id="catalogue" className="container-mc scroll-mt-32 py-7 sm:py-10">
       <SectionHeading
         eyebrow={activeCategory ? pick(activeCategory.name, lang) : dict["nav.boutique"][lang]}
         title={dict["section.catalog"][lang]}
         subtitle={dict["section.catalog_sub"][lang]}
         action={
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Icon
-                name="search"
-                size={16}
-                className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 text-ink-soft"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={dict["search.placeholder"][lang]}
-                aria-label={dict["search.placeholder"][lang]}
-                className="field w-44 rounded-full py-2 ps-9 pe-3 text-xs sm:w-60"
-              />
-            </div>
             <label className="relative inline-flex items-center">
               <span className="sr-only">{dict["sort.label"][lang]}</span>
               <select
@@ -112,19 +96,33 @@ export const CatalogSection = ({ categoryId, shadeHex, onShadeChange }: Props) =
         <ShadeFilterBar products={products} value={shadeHex} onChange={onShadeChange} />
       </div>
 
-      <div className="mb-4 flex items-center justify-between text-xs text-ink-soft">
-        <p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
+        <p className="flex flex-wrap items-center gap-1.5">
           <span dir="ltr" className="price-ltr font-semibold text-ink">
             {visible.length}
           </span>{" "}
           {dict["filter.results"][lang]}
+          {search.trim() ? (
+            <span className="inline-flex max-w-[62vw] items-center gap-1 rounded-full bg-blush px-2 py-0.5 font-semibold text-plum">
+              <Icon name="search" size={11} />
+              <span className="truncate">“{search.trim()}”</span>
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label={dict["common.close"][lang]}
+                className="ms-0.5 grid size-4 place-items-center rounded-full bg-white/70 text-plum"
+              >
+                <Icon name="x" size={10} strokeWidth={3} />
+              </button>
+            </span>
+          ) : null}
         </p>
-        {shadeHex || query ? (
+        {shadeHex || search.trim() ? (
           <button
             type="button"
             onClick={() => {
               onShadeChange(null);
-              setQuery("");
+              setSearch("");
             }}
             className="font-semibold text-plum hover:underline"
           >
@@ -144,7 +142,7 @@ export const CatalogSection = ({ categoryId, shadeHex, onShadeChange }: Props) =
               className="btn btn-outline"
               onClick={() => {
                 onShadeChange(null);
-                setQuery("");
+                setSearch("");
               }}
             >
               {dict["filter.reset"][lang]}

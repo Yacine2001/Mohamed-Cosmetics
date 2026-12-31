@@ -360,23 +360,70 @@ html[dir="rtl"] .animate-drawer {
   }
 }
 
-@keyframes marquee {
+@keyframes marqueeLtr {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRtl {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .marquee-track {
-  display: inline-flex;
-  min-width: 200%;
-  animation: marquee 26s linear infinite;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeLtr 34s linear infinite;
 }
 
 html[dir="rtl"] .marquee-track {
-  animation-direction: reverse;
+  animation-name: marqueeRtl;
+}
+
+.marquee-pause:hover .marquee-track,
+.marquee-pause:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes menuInRtl {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-menu {
+  animation: menuIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[dir="rtl"] .animate-menu {
+  animation-name: menuInRtl;
 }
 
 @keyframes heartBeat {

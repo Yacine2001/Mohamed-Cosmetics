@@ -5,53 +5,10 @@ import { dict } from "../i18n";
 import { pick } from "../lib/utils";
 import { BrandMark } from "./BrandMark";
 import { Icon, type IconName } from "./Icons";
+import { LangSwitcher } from "./LangSwitcher";
+import { MobileMenu } from "./MobileMenu";
 
-/* -------------------------------------------------------------------------- */
-/*                              Language switcher                             */
-/* -------------------------------------------------------------------------- */
-
-export const LangSwitcher = ({
-  compact = false,
-  tone = "light",
-}: {
-  compact?: boolean;
-  tone?: "light" | "dark";
-}) => {
-  const { lang, setLang } = useStore();
-  const dark = tone === "dark";
-
-  return (
-    <div
-      className={`inline-flex items-center rounded-full p-0.5 ${
-        dark ? "border border-white/25 bg-white/10" : "bg-blush"
-      }`}
-      role="group"
-      aria-label={dict["common.language"][lang]}
-    >
-      {(["fr", "ar"] as const).map((code) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
-          className={`rounded-full font-bold transition-all duration-300 ${
-            compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1 text-[11px]"
-          } ${
-            lang === code
-              ? dark
-                ? "bg-white text-plum shadow-sm"
-                : "bg-white text-plum shadow-sm"
-              : dark
-                ? "text-white/80 hover:text-white"
-                : "text-ink-soft/80 hover:text-plum"
-          }`}
-        >
-          {code === "fr" ? "FR" : "AR"}
-        </button>
-      ))}
-    </div>
-  );
-};
+export { LangSwitcher };
 
 /* -------------------------------------------------------------------------- */
 /*                                  Top bar                                   */
@@ -59,13 +16,68 @@ export const LangSwitcher = ({
 
 export const AnnouncementBar = () => {
   const { settings, lang } = useStore();
+  const [paused, setPaused] = useState(false);
+  const resumeTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    },
+    [],
+  );
+
+  const holdThenResume = () => {
+    setPaused(true);
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setPaused(false), 2200);
+  };
+
+  const messages: Array<{ icon: IconName; text: string; ltr?: boolean }> = [
+    { icon: "truck", text: pick(settings.announcement, lang) },
+    { icon: "shield", text: dict["top.authentic"][lang] },
+    { icon: "phone", text: dict["top.service"][lang] },
+    { icon: "clock", text: settings.phone, ltr: true },
+  ];
 
   return (
     <div
       className="relative overflow-hidden text-white"
       style={{ background: "linear-gradient(90deg,#43094A 0%,#7E1F86 48%,#A81E76 100%)" }}
     >
-      <div className="container-mc flex h-9 items-center justify-between gap-3">
+      {/* Mobile — seamless marquee ticker */}
+      <div dir="ltr" className="lg:hidden">
+        <div
+          className="marquee-pause relative flex h-8 items-center overflow-hidden"
+          onPointerDown={holdThenResume}
+          onTouchStart={holdThenResume}
+        >
+          <div
+            className="marquee-track"
+            style={paused ? { animationPlayState: "paused" } : undefined}
+          >
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+                {messages.map((message, index) => (
+                  <span
+                    key={`${copy}-${index}`}
+                    dir={lang === "ar" ? "rtl" : "ltr"}
+                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap ps-3.5 text-[10px] font-medium tracking-wide"
+                  >
+                    <Icon name={message.icon} size={11} className="shrink-0 text-rose-soft" />
+                    <span dir={message.ltr ? "ltr" : undefined} className={message.ltr ? "price-ltr" : undefined}>
+                      {message.text}
+                    </span>
+                    <span className="mx-3.5 size-1 shrink-0 rounded-full bg-white/40" aria-hidden="true" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop — unchanged layout */}
+      <div className="container-mc hidden h-9 items-center justify-between gap-3 lg:flex">
         <div className="flex min-w-0 items-center gap-4 text-[10.5px] font-medium tracking-wide">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon name="truck" size={13} className="shrink-0 text-rose-soft" />
@@ -345,18 +357,28 @@ export const Header = () => {
   const { lang, settings, favorites, setCartOpen } = useStore();
   const { count } = useCartDetails();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
     <header className="sticky top-0 z-40 border-b border-nude/30 bg-white/95 backdrop-blur-md">
-      <div className="container-mc flex h-14 items-center gap-3 lg:h-[74px] lg:gap-6">
+      <div className="container-mc flex h-14 items-center gap-2 sm:gap-3 lg:h-[74px] lg:gap-6">
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label={dict["menu.open"][lang]}
+          aria-expanded={menuOpen}
+          className="grid size-9 shrink-0 place-items-center rounded-xl border border-nude/45 bg-white text-plum transition hover:bg-blush active:scale-95 lg:hidden"
+        >
+          <Icon name="menu" size={18} />
+        </button>
         <Link
           to="/"
           className="flex min-w-0 shrink-0 items-center gap-2.5"
           aria-label={pick(settings.brandName, lang)}
         >
           <BrandMark className="h-11 w-auto sm:h-12 lg:h-[58px]" />
-          <span className="flex min-w-0 flex-col leading-none">
+          <span className="hidden min-w-0 flex-col leading-none min-[420px]:flex">
             <span className="heading truncate text-[1rem] font-semibold tracking-tight text-ink sm:text-[1.2rem]">
               {pick(settings.brandName, lang)}
             </span>
@@ -396,6 +418,7 @@ export const Header = () => {
         <SearchBar />
       </div>
     </div>
+    <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 };

@@ -12,11 +12,29 @@ import { ProductPage } from "./pages/ProductPage";
 import { FavoritesPage } from "./pages/FavoritesPage";
 import { Admin } from "./pages/Admin";
 
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
+const ScrollManager = () => {
+  const { pathname, hash, key } = useLocation();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    const id = hash.replace(/^#/, "").split("?")[0];
+    let tries = 0;
+    let timer = 0;
+    const scroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (tries++ < 10) {
+        timer = window.setTimeout(scroll, 60);
+      }
+    };
+    timer = window.setTimeout(scroll, 40);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash, key]);
+
   return null;
 };
 
@@ -36,7 +54,7 @@ const StoreLayout = () => (
 export const App = () => (
   <StoreProvider>
     <BrowserRouter>
-      <ScrollToTop />
+      <ScrollManager />
       <Routes>
         <Route element={<StoreLayout />}>
           <Route path="/" element={<Storefront />} />

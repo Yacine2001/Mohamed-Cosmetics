@@ -45,16 +45,13 @@ export const Hero = () => {
             {dict["hero.badge"][lang]}
           </span>
 
-          <div className="mt-4 flex items-center gap-3">
-            <BrandMark size={52} className="drop-shadow-sm" />
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.22em] text-plum/70 uppercase">
-                {pick(settings.brandName, lang)}
-              </p>
-              <p className="heading mt-1 text-[1.35rem] leading-none font-medium text-plum italic sm:text-[1.6rem]">
-                {dict["hero.tagline"][lang]}
-              </p>
-            </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span className="inline-flex items-center justify-center rounded-2xl bg-white/95 p-2.5 shadow-[0_14px_30px_-22px_rgba(60,10,66,0.7)] ring-1 ring-plum/10">
+              <BrandMark className="h-16 w-auto sm:h-20" blend={false} />
+            </span>
+            <p className="heading text-[1.25rem] leading-none font-medium text-plum italic sm:text-[1.45rem]">
+              {dict["hero.tagline"][lang]}
+            </p>
           </div>
 
           <h1 className="heading mt-5 text-balance text-[2rem] leading-[1.08] font-semibold text-ink sm:text-[2.6rem] lg:text-[2.85rem]">

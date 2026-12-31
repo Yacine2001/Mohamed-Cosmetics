@@ -65,7 +65,7 @@ export const WhySection = () => {
           </div>
 
           <div className="absolute -bottom-5 start-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-2xl border border-nude/40 bg-white px-4 py-2.5 shadow-xl rtl:translate-x-1/2">
-            <BrandMark size={30} />
+            <BrandMark className="h-7 w-auto" />
             <div>
               <p className="text-[10.5px] leading-none font-bold text-plum">{dict["why.badge"][lang]}</p>
               <p className="mt-1 text-[9.5px] text-ink-soft">CHG6+J93 · Oued Djer</p>

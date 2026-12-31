@@ -52,7 +52,7 @@ export const Admin = () => {
       <header className="sticky top-0 z-40 border-b border-nude/30 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <BrandMark size={38} />
+            <BrandMark className="h-10 w-auto sm:h-11" />
             <div>
               <p className="heading text-sm leading-tight font-semibold text-ink sm:text-base">
                 {pick(settings.brandName, lang)}

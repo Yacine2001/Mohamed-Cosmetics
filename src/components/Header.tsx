@@ -352,10 +352,10 @@ export const Header = () => {
       <div className="container-mc flex h-14 items-center gap-3 lg:h-[74px] lg:gap-6">
         <Link
           to="/"
-          className="flex min-w-0 items-center gap-2.5"
+          className="flex min-w-0 shrink-0 items-center gap-2.5"
           aria-label={pick(settings.brandName, lang)}
         >
-          <BrandMark size={40} className="shrink-0 drop-shadow-sm sm:size-11" />
+          <BrandMark className="h-11 w-auto sm:h-12 lg:h-[58px]" />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="heading truncate text-[1rem] font-semibold tracking-tight text-ink sm:text-[1.2rem]">
               {pick(settings.brandName, lang)}
